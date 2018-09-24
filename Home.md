@@ -1,6 +1,6 @@
 # Self Driving Car Simulator
 
-
+![](https://github.com/shyam9394/Self-Driving-Car-Simulator/blob/master/car%201.png?raw=true)
 ## Overview
 The main goal of this project is to clone human behavior using a 10-layer Deep Neural network. A car is simply driven in simulated environment by the user. The system records images for each frame from three different positions and respective steering angles. These images are used to train the Neural network. The validation phase is nothing but letting the car run in autonomous mode with the trained model running in background.
 
