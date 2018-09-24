@@ -1,4 +1,6 @@
 # Self Driving Car Simulator
+
+
 ## Overview
 The main goal of this project is to clone human behavior using a 10-layer Deep Neural network. A car is simply driven in simulated environment by the user. The system records images for each frame from three different positions and respective steering angles. These images are used to train the Neural network. The validation phase is nothing but letting the car run in autonomous mode with the trained model running in background.
 
@@ -18,6 +20,10 @@ Validating the model
 
 ### Creating the Convolutional Neural Network
 Convolutional Neural networks are very similar to traditional Neural Networks. It is usually used to process images and to train models with dataset containing images. A 10-Layer neural network is used for this project and these layers process images and make a fully connected layer in the final step.
+
+
+![](https://github.com/shyam9394/Self-Driving-Car-Simulator/blob/master/NN%20flowchart.jpg?raw=true)
+
 
    `model = Sequential()`
 The object model is the model itself, and the sequential class initializes the Neural Network.
