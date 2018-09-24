@@ -65,31 +65,88 @@ Before training the model (driving the car), values for several arguments are sp
 ` parser = argparse.ArgumentParser(description='Behavioral Cloning Training Program')  `  
 Creating behavioral cloning.  
 
-`parser.add_argument('-d', help='data directory',        dest='data_dir',          type=str,   default='data')`
+`parser.add_argument('-d', help='data directory',        dest='data_dir',          type=str,   default='data')`  
 Specifying the directory.   
 
-`parser.add_argument('-t', help='test size fraction',    dest='test_size',         type=float, default=0.2)` 
+`parser.add_argument('-t', help='test size fraction',    dest='test_size',         type=float, default=0.2)`   
 Setting the test set to 20% of the original dataset.
 
-`parser.add_argument('-k', help='drop out probability',  dest='keep_prob',         type=float, default=0.5)`   
+`parser.add_argument('-k', help='drop out probability',  dest='keep_prob',         type=float, default=0.5)`     
 Setting dropout probability as 0.5.
 
- `parser.add_argument('-n', help='number of epochs',      dest='nb_epoch',          type=int,   default=10)` 
+ `parser.add_argument('-n', help='number of epochs',      dest='nb_epoch',          type=int,   default=10)`   
 Specifying no.of epochs as 10.
 
- `parser.add_argument('-s', help='samples per epoch',     dest='samples_per_epoch', type=int,   default=25000)`
+ `parser.add_argument('-s', help='samples per epoch',  dest='samples_per_epoch', type=int, default=25000)`  
 Setting 25000 pictures per epoch.
 
-    `parser.add_argument('-b', help='batch size',            dest='batch_size',        type=int,   default=50)`
+    `parser.add_argument('-b', help='batch size',   dest='batch_size',   type=int,   default=50)`  
 Making the batch size as 50.
 
     `parser.add_argument('-o', help='save best models only', dest='save_best_only',    type=s2b,   default='true')`
 Saving only the best models.
 
-    `parser.add_argument('-l', help='learning rate',         dest='learning_rate',     type=float, default=1.0e-4)`
+    `parser.add_argument('-l', help='learning rate',    dest='learning_rate',   type=float, default=1.0e-4)`
 Learning rate is the parameter considered when training the model.
 
     `args = parser.parse_args()`
 
+Now the car is trained after recording images of driving car from three cameras, front, left and right for 5 laps.
+
+### Validating the model
+The best trained models are saved with .h5 format and these files are used to run the car in autonomous mode.
 
 
+`MAX_SPEED = 25`  
+`MIN_SPEED = 8`
+
+set min/max speed for our autonomous car  
+
+`speed_limit = MAX_SPEED`  
+Setting speed limit
+
+`@sio.on('telemetry')`  
+`def telemetry(sid, data):`
+
+Registering event handler for the server
+
+    `if data:`
+      
+`steering_angle = float(data["steering_angle"])`    
+Current steering angle
+
+`throttle = float(data["throttle"]) ` 
+Current throttle
+
+`speed = float(data["speed"])  `   
+Current speed
+        
+`image = Image.open(BytesIO(base64.b64decode(data["image"])))`
+`try:`  
+`image = np.asarray(image)`   
+`image = utils.preprocess(image) `   
+`image = np.array([image])`
+
+Current image from the center camera of the car  
+
+`steering_angle = float(model.predict(image, batch_size=1))`  
+predict the steering angle for the image
+
+         
+`if speed > speed_limit:`  
+`speed_limit = MIN_SPEED`    
+slow down  
+  
+`else:`
+
+`speed_limit = MAX_SPEED`  
+`Setting speed limit`
+
+`throttle = 1.0 - steering_angle**2 - (speed/speed_limit)**2`  
+Setting throttle
+
+## Observations.
+The car drove perfectly on its own on the road for infinite no.of laps. The car even applied brakes at sharp corners.
+
+##Future considerations
+This project can be taken to a whole level like recognizing traffic lights, identifying road signs, stopping for pedestrians, different driving behaviors in different seasons
