@@ -2,7 +2,7 @@
 ## Overview
 The main goal of this project is to clone human behavior using a 10-layer Deep Neural network. A car is simply driven in simulated environment by the user. The system records images for each frame from three different positions and respective steering angles. These images are used to train the Neural network. The validation phase is nothing but letting the car run in autonomous mode with the trained model running in background.
 
-* The elements were originally created by udacity. The Deep learning model
+Note: This is a part of Udacity project with modified code.
 
 ## Dependencies
 Tensorflow  
@@ -148,5 +148,5 @@ Setting throttle
 ## Observations.
 The car drove perfectly on its own on the road for infinite no.of laps. The car even applied brakes at sharp corners.
 
-##Future considerations
+## Future considerations
 This project can be taken to a whole level like recognizing traffic lights, identifying road signs, stopping for pedestrians, different driving behaviors in different seasons
