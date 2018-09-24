@@ -2,9 +2,11 @@
 ## Overview
 The main goal of this project is to clone human behavior using a 10-layer Deep Neural network. A car is simply driven in simulated environment by the user. The system records images for each frame from three different positions and respective steering angles. These images are used to train the Neural network. The validation phase is nothing but letting the car run in autonomous mode with the trained model running in background.
 
+* The elements were originally created by udacity. The Deep learning model
+
 ## Dependencies
-Tensorflow
-Keras
+Tensorflow  
+Keras  
 socketio
 
 
@@ -41,14 +43,53 @@ Creating second covolution layer where 48, 5, 5) represents (48 convolution filt
     model.add(MaxPooling2D(pool_size = (2,2)))
    Creating first pooling layer where (2,2) is the size of the pool.
 
-    model.add(Dropout(args.keep_prob))
-    model.add(Flatten())
+    model.add(Dropout(args.keep_prob))  
+Reduces over-fitting in the neural network.
+
+    model.add(Flatten())  
+Creating a single long feature vector that serves as input layer for the neural network.
+
     model.add(Dense(100, activation='elu'))
     model.add(Dense(50, activation='elu'))
     model.add(Dense(10, activation='elu'))
     model.add(Dense(1))
-    model.summary()
 
+Creating a fully connected Convolution Neural Network
+
+    model.summary()  
+This summarizes the previously completed steps.
+
+### Training the model
+Before training the model (driving the car), values for several arguments are specified.
+
+` parser = argparse.ArgumentParser(description='Behavioral Cloning Training Program')  `  
+Creating behavioral cloning.  
+
+`parser.add_argument('-d', help='data directory',        dest='data_dir',          type=str,   default='data')`
+Specifying the directory.   
+
+`parser.add_argument('-t', help='test size fraction',    dest='test_size',         type=float, default=0.2)` 
+Setting the test set to 20% of the original dataset.
+
+`parser.add_argument('-k', help='drop out probability',  dest='keep_prob',         type=float, default=0.5)`   
+Setting dropout probability as 0.5.
+
+ `parser.add_argument('-n', help='number of epochs',      dest='nb_epoch',          type=int,   default=10)` 
+Specifying no.of epochs as 10.
+
+ `parser.add_argument('-s', help='samples per epoch',     dest='samples_per_epoch', type=int,   default=25000)`
+Setting 25000 pictures per epoch.
+
+    `parser.add_argument('-b', help='batch size',            dest='batch_size',        type=int,   default=50)`
+Making the batch size as 50.
+
+    `parser.add_argument('-o', help='save best models only', dest='save_best_only',    type=s2b,   default='true')`
+Saving only the best models.
+
+    `parser.add_argument('-l', help='learning rate',         dest='learning_rate',     type=float, default=1.0e-4)`
+Learning rate is the parameter considered when training the model.
+
+    `args = parser.parse_args()`
 
 
 
